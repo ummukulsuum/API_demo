@@ -1,17 +1,19 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import '../model/user_model.dart';
 
 class UserProvider extends ChangeNotifier {
-  List<dynamic> users = [];
+  List<Result> users = [];
 
   Future<void> fetchUsers() async {
-    const url = 'https://randomuser.me/api/?results=100';
-    final uri = Uri.parse(url);
-    final response = await http.get(uri);
-    final jsonData = jsonDecode(response.body);
+    const url = 'https://randomuser.me/api/?results=10';
+    final response = await http.get(Uri.parse(url));
 
-    users = jsonData['results'];
+    final welcome = Welcome.fromJson(jsonDecode(response.body));
+
+    users = welcome.results;
+
     notifyListeners();
   }
 }
